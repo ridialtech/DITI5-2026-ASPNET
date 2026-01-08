@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Mvc/Mvc.csproj" Id="dbbbf0b3-2ef8-4277-a29a-173493029319" />
+  <Project Path="ReportingComponent/ReportingComponent.csproj" Id="17085be7-f017-4634-9cc0-d7cb6870a70d" />
+  <Project Path="WebForm/WebForm.csproj" Id="121eae14-1de3-4444-b3c3-4a0b3d7aba11" />
+</Solution>

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2015",
+    "lib": ["ES2015", "DOM"],
+    "module": "commonjs",
+    "skipLibCheck": true,
+    "noEmitOnError": false
+  },
+  "exclude": [
+    "node_modules",
+    "assets",
+    "Scripts"
+  ]
+}

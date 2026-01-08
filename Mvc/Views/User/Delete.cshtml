@@ -1,0 +1,63 @@
+﻿@model Mvc.Models.Utilisateur
+
+@{
+    ViewBag.Title = "Supprimer l'Utilisateur";
+}
+
+<div class="pagetitle">
+    <h1>Supprimer l'Utilisateur</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")">Utilisateurs</a></li>
+            <li class="breadcrumb-item active">Supprimer</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card border-danger">
+                <div class="card-body">
+                    <h5 class="card-title text-danger">
+                        <i class="bi bi-exclamation-triangle"></i> Confirmation de suppression
+                    </h5>
+
+                    <div class="alert alert-danger" role="alert">
+                        <h4 class="alert-heading">Attention !</h4>
+                        <p>Êtes-vous sûr de vouloir supprimer cet utilisateur ?</p>
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.MatriculeUtilisateur)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.MatriculeUtilisateur)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NomUtilisateur)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.NomUtilisateur)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PrenomUtilisateur)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.PrenomUtilisateur)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Email)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.TelUtilisateur)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.TelUtilisateur)</dd>
+                    </dl>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+                        <div class="mt-3">
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Confirmer la suppression
+                            </button>
+                            @Html.ActionLink("Annuler", "Index", null, new { @class = "btn btn-secondary" })
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

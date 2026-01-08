@@ -1,0 +1,62 @@
+﻿@model Mvc.Models.Enseignant
+
+@{
+    ViewBag.Title = "Détails de l'Enseignant";
+}
+
+<div class="pagetitle">
+    <h1>Détails de l'Enseignant</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")">Enseignants</a></li>
+            <li class="breadcrumb-item active">Détails</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Informations de l'enseignant</h5>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.MatriculeUtilisateur)</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-primary">@Html.DisplayFor(model => model.MatriculeUtilisateur)</span>
+                        </dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.NomUtilisateur)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.NomUtilisateur)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.PrenomUtilisateur)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.PrenomUtilisateur)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.SpecialiteEnseignant)</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-info">@Html.DisplayFor(model => model.SpecialiteEnseignant)</span>
+                        </dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Email)</dt>
+                        <dd class="col-sm-8">
+                            <i class="bi bi-envelope"></i> <a href="mailto:@Model.Email">@Html.DisplayFor(model => model.Email)</a>
+                        </dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.TelUtilisateur)</dt>
+                        <dd class="col-sm-8">
+                            <i class="bi bi-telephone"></i> <a href="tel:@Model.TelUtilisateur">@Html.DisplayFor(model => model.TelUtilisateur)</a>
+                        </dd>
+                    </dl>
+
+                    <div class="mt-3">
+                        @Html.ActionLink("Modifier", "Edit", new { id = Model.IdUtilisateur }, new { @class = "btn btn-warning" })
+                        @Html.ActionLink("Supprimer", "Delete", new { id = Model.IdUtilisateur }, new { @class = "btn btn-danger" })
+                        @Html.ActionLink("Retour à la liste", "Index", null, new { @class = "btn btn-secondary" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

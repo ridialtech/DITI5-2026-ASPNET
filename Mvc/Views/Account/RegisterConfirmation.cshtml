@@ -1,0 +1,23 @@
+@{
+    ViewBag.Title = "Confirmation d'inscription";
+}
+
+<main aria-labelledby="title">
+    <hgroup class="title">
+        <h1 id="title">@ViewBag.Title</h1>
+    </hgroup>
+    <div class="alert alert-success">
+        <h4>Inscription presque terminee !</h4>
+        <p>
+            Un e-mail de confirmation a ete envoye a votre adresse.
+            Veuillez verifier votre boite de reception et cliquer sur le lien de confirmation pour activer votre compte.
+        </p>
+        <hr />
+        <p class="mb-0">
+            Si vous ne recevez pas l'e-mail dans les prochaines minutes, verifiez votre dossier spam.
+        </p>
+    </div>
+    <div>
+        <a href="@Url.Action("Login", "Account")" class="btn btn-primary">Retour a la connexion</a>
+    </div>
+</main>

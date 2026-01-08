@@ -1,0 +1,64 @@
+@model IEnumerable<Mvc.Models.Departement>
+
+@{
+    ViewBag.Title = "Liste des Départements";
+}
+
+<div class="pagetitle">
+    <h1>Départements</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Accueil</a></li>
+            <li class="breadcrumb-item active">Départements</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-12">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">
+                        @Html.ActionLink("Créer un nouveau département", "Create", null, new { @class = "btn btn-primary" })
+                    </h5>
+
+                    <table class="table datatable">
+                        <thead>
+                            <tr>
+                                <th>@Html.DisplayNameFor(model => model.LibelleDepartement)</th>
+                                <th>@Html.DisplayNameFor(model => model.ChefDepartement)</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@Html.DisplayFor(modelItem => item.LibelleDepartement)</td>
+                                    <td>
+                                        @if (item.ChefDepartement != null)
+                                        {
+                                            @Html.DisplayFor(modelItem => item.ChefDepartement.NomUtilisateur)
+                                            @: -
+                                            @Html.DisplayFor(modelItem => item.ChefDepartement.PrenomUtilisateur)
+                                        }
+                                        else
+                                        {
+                                            <span class="text-muted">Non assigné</span>
+                                        }
+                                    </td>
+                                    <td>
+                                        @Html.ActionLink("Détails", "Details", new { id = item.IdDepartement }, new { @class = "btn btn-sm btn-info" })
+                                        @Html.ActionLink("Modifier", "Edit", new { id = item.IdDepartement }, new { @class = "btn btn-sm btn-warning" })
+                                        @Html.ActionLink("Supprimer", "Delete", new { id = item.IdDepartement }, new { @class = "btn btn-sm btn-danger" })
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

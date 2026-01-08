@@ -1,0 +1,99 @@
+@model Mvc.Models.Eleve
+
+@{
+    ViewBag.Title = "Modifier l'Élève";
+}
+
+<div class="pagetitle">
+    <h1>Modifier l'Élève</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")">Élèves</a></li>
+            <li class="breadcrumb-item active">Modifier</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Formulaire de modification</h5>
+
+                    @using (Html.BeginForm())
+                    {
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-horizontal">
+                            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+                            @Html.HiddenFor(model => model.Id)
+
+                            <div class="row mb-3">
+                                @Html.LabelFor(model => model.Matricule, new { @class = "col-sm-3 col-form-label" })
+                                <div class="col-sm-9">
+                                    @Html.EditorFor(model => model.Matricule, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.Matricule, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                @Html.LabelFor(model => model.Nom, new { @class = "col-sm-3 col-form-label" })
+                                <div class="col-sm-9">
+                                    @Html.EditorFor(model => model.Nom, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.Nom, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                @Html.LabelFor(model => model.Prenom, new { @class = "col-sm-3 col-form-label" })
+                                <div class="col-sm-9">
+                                    @Html.EditorFor(model => model.Prenom, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.Prenom, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                @Html.LabelFor(model => model.Sexe, new { @class = "col-sm-3 col-form-label" })
+                                <div class="col-sm-9">
+                                    @Html.DropDownListFor(model => model.Sexe, new SelectList(new[] { "M", "F" }), "-- Sélectionner --", new { @class = "form-select" })
+                                    @Html.ValidationMessageFor(model => model.Sexe, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                @Html.LabelFor(model => model.DateNaiss, new { @class = "col-sm-3 col-form-label" })
+                                <div class="col-sm-9">
+                                    @Html.EditorFor(model => model.DateNaiss, new { htmlAttributes = new { @class = "form-control", type = "date" } })
+                                    @Html.ValidationMessageFor(model => model.DateNaiss, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                @Html.LabelFor(model => model.LieuNaiss, new { @class = "col-sm-3 col-form-label" })
+                                <div class="col-sm-9">
+                                    @Html.EditorFor(model => model.LieuNaiss, new { htmlAttributes = new { @class = "form-control" } })
+                                    @Html.ValidationMessageFor(model => model.LieuNaiss, "", new { @class = "text-danger" })
+                                </div>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-sm-9 offset-sm-3">
+                                    <button type="submit" class="btn btn-warning">
+                                        <i class="bi bi-pencil"></i> Modifier
+                                    </button>
+                                    @Html.ActionLink("Retour à la liste", "Index", null, new { @class = "btn btn-secondary" })
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}

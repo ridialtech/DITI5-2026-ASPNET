@@ -1,0 +1,73 @@
+@model Mvc.Models.Eleve
+
+@{
+    ViewBag.Title = "Détails de l'Élève";
+}
+
+<div class="pagetitle">
+    <h1>Détails de l'Élève</h1>
+    <nav>
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="@Url.Action("Index", "Home")">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="@Url.Action("Index")">Élèves</a></li>
+            <li class="breadcrumb-item active">Détails</li>
+        </ol>
+    </nav>
+</div>
+
+<section class="section">
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="card-title">Informations de l'élève</h5>
+
+                    <dl class="row">
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Matricule)</dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-primary">@Html.DisplayFor(model => model.Matricule)</span>
+                        </dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Nom)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Nom)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Prenom)</dt>
+                        <dd class="col-sm-8">@Html.DisplayFor(model => model.Prenom)</dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.Sexe)</dt>
+                        <dd class="col-sm-8">
+                            @if (Model.Sexe == "M")
+                            {
+                                <span class="badge bg-info">Masculin</span>
+                            }
+                            else if (Model.Sexe == "F")
+                            {
+                                <span class="badge bg-pink">Féminin</span>
+                            }
+                            else
+                            {
+                                @Html.DisplayFor(model => model.Sexe)
+                            }
+                        </dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.DateNaiss)</dt>
+                        <dd class="col-sm-8">
+                            <i class="bi bi-calendar"></i> @(Model.DateNaiss.HasValue ? Model.DateNaiss.Value.ToString("dd/MM/yyyy") : "Non renseignée")
+                        </dd>
+
+                        <dt class="col-sm-4">@Html.DisplayNameFor(model => model.LieuNaiss)</dt>
+                        <dd class="col-sm-8">
+                            <i class="bi bi-geo-alt"></i> @Html.DisplayFor(model => model.LieuNaiss)
+                        </dd>
+                    </dl>
+
+                    <div class="mt-3">
+                        @Html.ActionLink("Modifier", "Edit", new { id = Model.Id }, new { @class = "btn btn-warning" })
+                        @Html.ActionLink("Supprimer", "Delete", new { id = Model.Id }, new { @class = "btn btn-danger" })
+                        @Html.ActionLink("Retour à la liste", "Index", null, new { @class = "btn btn-secondary" })
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
